@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="sky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>مدرسة الشهيد أحمد مالك | المنظومة الذكية — Apu⁷mr</title>
+  <link id="appFavicon" rel="icon" type="image/png" href="icon-192.png" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="icon-192.png" />
+  <link id="pwaManifest" rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="sky"] {
+      --bg: #0b0f19;
+      --bg-secondary: #111827;
+      --card: rgba(17, 24, 39, 0.86);
+      --card-solid: #131c31;
+      --border: rgba(56, 189, 248, 0.25);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-fg: #082f49;
+      --gold: #fbbf24;
+      --input-bg: rgba(15, 23, 42, 0.92);
+      --shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="emerald"] {
+      --bg: #061311;
+      --bg-secondary: #0b1f1c;
+      --card: rgba(11, 31, 28, 0.88);
+      --card-solid: #0f2925;
+      --border: rgba(16, 185, 129, 0.28);
+      --text: #ecfdf5;
+      --text-muted: #99f6e4;
+      --accent: #10b981;
+      --accent-fg: #022c22;
+      --gold: #f59e0b;
+      --input-bg: rgba(6, 24, 21, 0.94);
+      --shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="royal"] {
+      --bg: #120f0a;
+      --bg-secondary: #1c1710;
+      --card: rgba(28, 23, 16, 0.88);
+      --card-solid: #241e15;
+      --border: rgba(245, 158, 11, 0.3);
+      --text: #fefce8;
+      --text-muted: #d6d3d1;
+      --accent: #f59e0b;
+      --accent-fg: #1c1917;
+      --gold: #38bdf8;
+      --input-bg: rgba(20, 16, 11, 0.94);
+      --shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.7);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-secondary: #e2e8f0;
+      --card: rgba(255, 255, 255, 0.95);
+      --card-solid: #ffffff;
+      --border: rgba(2, 132, 199, 0.25);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-fg: #ffffff;
+      --gold: #d97706;
+      --input-bg: #f8fafc;
+      --shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      font-family: 'Cairo', sans-serif;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      background-image:
+        radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, color-mix(in srgb, var(--gold) 11%, transparent) 0%, transparent 45%);
+    }
+
+    .glass-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .themed-input {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .themed-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 800;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-accent:hover { filter: brightness(1.08); }
+    .btn-accent:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0f172a;
+      font-weight: 800;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-gold:active { transform: scale(0.97); }
+
+    .text-accent { color: var(--accent); }
+    .text-gold { color: var(--gold); }
+    .text-muted { color: var(--text-muted); }
+    .border-themed { border-color: var(--border); }
+
+    /* Luxury Developer Signature Glow */
+    .dev-signature-pill {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.16), rgba(251, 191, 36, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    }
+
+    .dev-footer-card {
+      position: relative;
+      background: var(--card);
+      border-radius: 1.5rem;
+      overflow: hidden;
+    }
+    .dev-footer-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.5px;
+      border-radius: 1.5rem;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #fbbf24, #38bdf8);
+      background-size: 300% 100%;
+      animation: borderGradientFlow 6s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes borderGradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* Modal State Management */
+    .custom-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .custom-modal.active {
+      display: flex;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .ticker-move {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marquee 26s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-move { animation-play-state: paused; }
+
+    /* Print Styles */
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="pb-8">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 left-4 right-4 sm:right-auto sm:w-96 z-[10000] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation & Theme Bar -->
+  <header class="glass-panel sticky top-0 z-50 border-b border-themed">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- School Brand & 3D Logo -->
+      <div class="flex items-center gap-3">
+        <div id="headerLogoContainer" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-xl border border-themed p-1" style="background: radial-gradient(circle at top, #1e293b, #090d16);"></div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-xl font-black tracking-tight">مدرسة الشهيد أحمد مالك</h1>
+            <span id="regStatusBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">باب التسجيل مفتوح</span>
+            <span class="dev-signature-pill text-[11px] font-black px-2.5 py-0.5 rounded-full text-sky-300 flex items-center gap-1" dir="ltr">
+              <span>⚡</span>
+              <span>By Apu⁷mr</span>
+            </span>
+          </div>
+          <p class="text-xs text-muted font-semibold">المنظومة الذكية للحضور والانضباط بالحصص الدراسية</p>
+        </div>
+      </div>
+
+      <!-- Controls: Theme Switcher + Install PWA + Portal Switch -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- 4-Theme Switcher -->
+        <div class="flex items-center gap-1 p-1 rounded-xl border border-themed" style="background: var(--input-bg);" title="تغيير سمة النظام">
+          <button type="button" data-set-theme="sky" class="theme-btn px-2 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" title="السماوي الكحلي">🌌</button>
+          <button type="button" data-set-theme="emerald" class="theme-btn px-2 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" title="الزمردي الملكي">🌿</button>
+          <button type="button" data-set-theme="royal" class="theme-btn px-2 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" title="الذهبي الفاخر">👑</button>
+          <button type="button" data-set-theme="light" class="theme-btn px-2 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer" title="النهاري المشرق">☀️</button>
+        </div>
+
+        <button type="button" id="installPwaBtn" class="hidden px-3 py-2 rounded-xl text-xs font-extrabold border border-themed hover:opacity-90 transition cursor-pointer" style="background: var(--card-solid);">
+          📲 تثبيت التطبيق
+        </button>
+
+        <button type="button" id="navStudentBtn" class="btn-accent px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+          🎓 بوابة الطلاب
+        </button>
+
+        <button type="button" id="navAdminBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border border-themed hover:opacity-90 transition cursor-pointer" style="background: var(--card-solid);">
+          🛡️ لوحة الإدارة
+        </button>
+      </div>
+    </div>
+
+    <!-- Urgent School Announcement Ticker -->
+    <div class="border-t border-themed py-1.5 px-4 overflow-hidden ticker-wrap" style="background: color-mix(in srgb, var(--accent) 10%, var(--bg));">
+      <div class="max-w-7xl mx-auto flex items-center gap-3">
+        <span class="btn-gold text-[11px] px-2.5 py-0.5 rounded-md shrink-0">📢 تنبيه هام</span>
+        <div class="overflow-hidden flex-1">
+          <span id="urgentTickerDisplay" class="ticker-move text-xs sm:text-sm font-bold">
+            أهلاً بكم في المنظومة الإلكترونية لمدرسة الشهيد أحمد مالك — تصميم وتطوير: أسامة محمد أبو حمر (Apu⁷mr) — يرجى إثبات الحضور في بداية كل حصة بالرمز السري الخاص بك.
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 flex-1 w-full">
+
+    <!-- ==================== STUDENT PORTAL VIEW ==================== -->
+    <section id="studentPortalView" class="space-y-6">
+      <!-- Live Status Bar -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+          <div>
+            <div class="text-xs text-muted font-bold">التاريخ اليوم</div>
+            <div id="liveDateDisplay" class="text-sm sm:text-base font-black"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-left sm:text-center">
+            <div class="text-xs text-muted font-bold">الحصة النشطة حالياً بالإدارة</div>
+            <div id="activePeriodBadge" class="text-sm sm:text-base font-black text-accent">الحصة الأولى</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-muted font-bold">الوقت:</span>
+          <span id="liveClockDisplay" class="text-sm sm:text-base font-black text-gold font-mono" dir="ltr">00:00:00</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left/Main Column: Check-In + Registration (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- Daily Period-by-Period Check-In Card -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div>
+                <h2 class="text-lg sm:text-xl font-black flex items-center gap-2">
+                  <span>✍️</span>
+                  <span>تسجيل حضور الحصة الدراسية</span>
+                </h2>
+                <p class="text-xs text-muted mt-1">اختر فصلك واسمك ثم حدد الحصة وأدخل الرمز السري الشخصي</p>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1.5 rounded-xl border border-themed text-accent">نظام 7 حصص</span>
+            </div>
+
+            <form id="periodCheckInForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">1. اختر الصف والفصل</label>
+                  <select id="checkInClassFilter" class="themed-input w-full rounded-xl px-3.5 py-3 text-sm font-bold">
+                    <option value="ALL">جميع الفصول المقيدة</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">2. اختر اسم الطالب</label>
+                  <select id="checkInStudentSelect" required class="themed-input w-full rounded-xl px-3.5 py-3 text-sm font-bold">
+                    <option value="">-- اختر اسمك من القائمة --</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Live 7-Period Status Bar for Selected Student -->
+              <div id="student7PeriodBar" class="hidden p-3.5 rounded-2xl border border-themed" style="background: var(--input-bg);">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold text-accent">📊 سجل حصصك اليوم:</span>
+                  <span id="studentTodaySummaryText" class="text-xs font-bold text-muted">0 / 7 حصص</span>
+                </div>
+                <div id="student7PeriodPills" class="grid grid-cols-7 gap-1.5 text-center"></div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">3. الحصة الدراسية</label>
+                  <select id="checkInPeriodSelect" required class="themed-input w-full rounded-xl px-3.5 py-3 text-sm font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">4. الرمز السري الشخصي (4 أرقام)</label>
+                  <input type="password" id="checkInPinInput" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required placeholder="••••" class="themed-input w-full rounded-xl px-3.5 py-3 text-center text-lg font-black tracking-[0.5em]" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-accent w-full py-3.5 rounded-2xl text-sm sm:text-base shadow-lg cursor-pointer">
+                ✅ إمضاء الحضور في الحصة الآن
+              </button>
+            </form>
+
+            <!-- Digital Receipt & School ID Card -->
+            <div id="digitalReceiptBox" class="hidden mt-6 pt-6 border-t border-themed">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-black text-emerald-400">🎟️ بطاقة الهوية الرقمية وإيصال الحضور المعتمد</span>
+                <button type="button" id="downloadIdPngBtn" class="btn-gold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                  📥 حفظ البطاقة كصورة
+                </button>
+              </div>
+              <div id="studentDigitalCard" class="rounded-2xl p-5 border-2 border-themed relative overflow-hidden" style="background: linear-gradient(135deg, var(--card-solid), var(--bg));">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-extrabold text-accent">مدرسة الشهيد أحمد مالك الرسمية</div>
+                    <h3 id="receiptStudentName" class="text-base sm:text-lg font-black"></h3>
+                    <div id="receiptStudentClass" class="text-xs font-bold text-muted"></div>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                      <span id="receiptStudentCode" class="text-xs font-mono font-black px-2.5 py-1 rounded-lg bg-sky-500/20 text-accent"></span>
+                      <span id="receiptPeriodBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400"></span>
+                    </div>
+                    <div id="receiptTimestamp" class="text-[11px] text-gold font-bold pt-1"></div>
+                  </div>
+                  <div class="shrink-0 bg-white p-2 rounded-xl shadow-md">
+                    <canvas id="receiptQrCanvas" width="84" height="84"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- New Student Registration Card -->
+          <div id="registrationCardWrapper" class="glass-panel rounded-3xl p-5 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-lg sm:text-xl font-black flex items-center gap-2">
+                  <span>📝</span>
+                  <span>قيد طالب جديد في كشوف المدرسة</span>
+                </h2>
+                <p class="text-xs text-muted mt-1">سجّل بياناتك مرة واحدة فقط لتتمكن من إمضاء الحضور اليومي</p>
+              </div>
+            </div>
+
+            <!-- Closed Registration Notice -->
+            <div id="registrationClosedNotice" class="hidden p-5 rounded-2xl border border-rose-500/30 bg-rose-500/10 text-center space-y-2">
+              <div class="text-2xl">🔒</div>
+              <h3 class="text-base font-black text-rose-400">تم إغلاق باب تسجيل الطلاب الجدد</h3>
+              <p class="text-xs text-muted">الموقع مخصص حالياً لإمضاء الحضور اليومي للطلاب المقيدين فقط. يرجى مراجعة شؤون الطلاب بالإدارة عند الحاجة.</p>
+            </div>
+
+            <!-- Open Registration Form -->
+            <form id="studentRegisterForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">اسم الطالب رباعي <span class="text-rose-400">*</span></label>
+                  <input type="text" id="regFullName" required placeholder="مثال: أحمد محمد محمود علي" class="themed-input w-full rounded-xl px-3.5 py-3 text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">الصف والنظام الدراسي <span class="text-rose-400">*</span></label>
+                  <select id="regClassSelect" required class="themed-input w-full rounded-xl px-3.5 py-3 text-sm font-bold"></select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">كود الطالب <span class="text-muted">(اختياري)</span></label>
+                  <input type="text" id="regCustomCode" placeholder="تلقائي مثل AM-101" class="themed-input w-full rounded-xl px-3.5 py-3 text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">الرمز السري (4 أرقام) <span class="text-rose-400">*</span></label>
+                  <input type="text" id="regPersonalPin" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required placeholder="مثال: 2580" class="themed-input w-full rounded-xl px-3.5 py-3 text-sm font-black text-center tracking-widest" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">واتساب ولي الأمر</label>
+                  <input type="tel" id="regGuardianPhone" placeholder="010xxxxxxxx" class="themed-input w-full rounded-xl px-3.5 py-3 text-sm font-bold" dir="ltr" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-gold w-full py-3.5 rounded-2xl text-sm sm:text-base shadow-lg cursor-pointer">
+                🎓 إتمام القيد واستخراج البطاقة الرقمية
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Top 10 Discipline Honor Board (5 cols) -->
+        <div class="lg:col-span-5">
+          <div id="publicTop10Panel" class="glass-panel rounded-3xl p-5 sm:p-6 sticky top-28">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-lg font-black flex items-center gap-2">
+                  <span>🏆</span>
+                  <span>لوحة شرف الانضباط (Top 10)</span>
+                </h2>
+                <p class="text-xs text-muted mt-0.5">أكثر 10 طلاب التزاماً بالحضور المبكر والحصص</p>
+              </div>
+              <span class="btn-gold text-[11px] px-2.5 py-1 rounded-lg">الأوائل</span>
+            </div>
+
+            <div id="publicTop10List" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+    <section id="adminDashboardView" class="hidden space-y-6">
+      <!-- Admin Header & Quick Controls -->
+      <div class="glass-panel rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-black flex items-center gap-2">
+            <span>🛡️</span>
+            <span>لوحة التحكم الإدارية وشؤون الطلاب</span>
+          </h2>
+          <p class="text-xs text-muted mt-0.5">إدارة الحضور بالحصص، الإنذارات المدرسية، لوحة الشرف، والحذف الآمن</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="toggleRegistrationBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold border border-themed cursor-pointer transition"></button>
+          <button type="button" id="adminLogoutBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30 hover:bg-rose-500/30 cursor-pointer">
+            🚪 خروج من الإدارة
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Sub-Tabs Navigation -->
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button type="button" data-admin-tab="tabAttendance" class="admin-tab-btn btn-accent px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 cursor-pointer">
+          📋 كشف الحضور (7 حصص)
+        </button>
+        <button type="button" data-admin-tab="tabWarnings" class="admin-tab-btn glass-panel px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0 cursor-pointer">
+          ⚠️ الإنذارات وفصل القيد
+        </button>
+        <button type="button" data-admin-tab="tabTop10" class="admin-tab-btn glass-panel px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0 cursor-pointer">
+          🏆 إدارة لوحة الشرف (Top 10)
+        </button>
+        <button type="button" data-admin-tab="tabSecurity" class="admin-tab-btn glass-panel px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0 cursor-pointer">
+          🔐 الحذف الآمن وإدارة القيد
+        </button>
+        <button type="button" data-admin-tab="tabSettings" class="admin-tab-btn glass-panel px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0 cursor-pointer">
+          ⚙️ الإعدادات والأمان والفصول
+        </button>
+      </div>
+
+      <!-- TAB 1: Attendance Matrix & Analytics -->
+      <div id="tabAttendance" class="admin-tab-content space-y-5">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div class="glass-panel rounded-2xl p-4">
+            <div class="text-xs text-muted font-bold">إجمالي المقيدين</div>
+            <div id="statTotalStudents" class="text-2xl font-black mt-1">0</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-4">
+            <div class="text-xs text-emerald-400 font-bold">حصص الحضور اليوم</div>
+            <div id="statPresentSlots" class="text-2xl font-black text-emerald-400 mt-1">0</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-4">
+            <div class="text-xs text-amber-400 font-bold">تأخير / أعذار</div>
+            <div id="statLateExcusedSlots" class="text-2xl font-black text-amber-400 mt-1">0</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-4">
+            <div class="text-xs text-accent font-bold">نسبة الانضباط</div>
+            <div id="statAttendanceRate" class="text-2xl font-black text-accent mt-1">0%</div>
+          </div>
+        </div>
+
+        <!-- 7-Period Live Analytics Chart -->
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-black text-accent">📈 مؤشر الحضور حسب الحصص السبع اليوم</span>
+            <span class="text-[11px] text-muted font-bold">تحديث تلقائي</span>
+          </div>
+          <div id="periodAnalyticsBars" class="grid grid-cols-7 gap-2 items-end h-24 pt-2"></div>
+        </div>
+
+        <!-- Filters & Export Bar -->
+        <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input type="date" id="adminDateFilter" class="themed-input rounded-xl px-3 py-2 text-xs sm:text-sm font-bold" />
+            <select id="adminClassFilter" class="themed-input rounded-xl px-3 py-2 text-xs sm:text-sm font-bold">
+              <option value="ALL">جميع الفصول</option>
+            </select>
+            <select id="adminPeriodViewFilter" class="themed-input rounded-xl px-3 py-2 text-xs sm:text-sm font-bold">
+              <option value="ALL">عرض جميع الحصص (1 - 7)</option>
+            </select>
+            <input type="text" id="adminSearchInput" placeholder="🔍 بحث بالاسم أو الكود..." class="themed-input rounded-xl px-3 py-2 text-xs sm:text-sm font-bold" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="exportExcelBtn" class="btn-accent px-3.5 py-2 rounded-xl text-xs cursor-pointer">
+              📊 تصدير Excel
+            </button>
+            <button type="button" id="printReportBtn" class="btn-gold px-3.5 py-2 rounded-xl text-xs cursor-pointer">
+              🖨️ طباعة الكشف
+            </button>
+          </div>
+        </div>
+
+        <!-- Attendance Matrix Table -->
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <div class="p-3 border-b border-themed text-xs text-muted font-bold flex flex-wrap items-center justify-between gap-2">
+            <span>💡 اضغط على أي خلية حصة لتغيير الحالة: (حاضر 🟢 ← متأخر 🟡 ← عذر رسمي 🔵 ← غائب 🔴)</span>
+            <span id="tableCountBadge" class="text-accent font-black">0 طالب</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead id="attendanceTableHead" class="text-xs font-extrabold border-b border-themed" style="background: var(--input-bg);"></thead>
+              <tbody id="attendanceTableBody" class="divide-y divide-slate-700/30 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Warnings & Dismissal Rules (متصل ومنفصل) -->
+      <div id="tabWarnings" class="admin-tab-content hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Add Warning Rule Form -->
+          <div class="lg:col-span-5 glass-panel rounded-3xl p-5 space-y-4">
+            <h3 class="text-base font-black text-accent">➕ إضافة قاعدة إنذار / فصل قيد</h3>
+            <form id="addWarningRuleForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold mb-1">مسمى الإنذار</label>
+                <input type="text" id="ruleTitleInput" required placeholder="مثال: إنذار أول / إنذار نهائي / فصل قيد" class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold mb-1">عدد أيام الغياب</label>
+                  <input type="number" id="ruleDaysInput" min="1" max="180" value="15" required class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-black text-center" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">نوع الغياب</label>
+                  <select id="ruleTypeInput" class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold">
+                    <option value="consecutive">متصل (أيام متتالية)</option>
+                    <option value="separate">منفصل (إجمالي متفرق)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn-accent w-full py-3 rounded-xl text-sm cursor-pointer">
+                💾 حفظ قاعدة الإنذار
+              </button>
+            </form>
+
+            <div class="pt-3 border-t border-themed space-y-2">
+              <div class="text-xs font-extrabold text-muted">القواعد المفعّلة حالياً:</div>
+              <div id="activeWarningRulesList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Flagged Students List -->
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-black text-rose-400">🚨 الطلاب المستحقون للإنذار حالياً</h3>
+                <p class="text-xs text-muted">يتم الفحص تلقائياً بناءً على سجل الغياب المتصل والمنفصل</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" id="simConsecutiveBtn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-themed hover:opacity-80 cursor-pointer" style="background: var(--input-bg);">
+                  🧪 محاكاة +15 متصل
+                </button>
+                <button type="button" id="simSeparateBtn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-themed hover:opacity-80 cursor-pointer" style="background: var(--input-bg);">
+                  🧪 محاكاة +7 منفصل
+                </button>
+              </div>
+            </div>
+
+            <div id="flaggedStudentsContainer" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Top 10 Honor Board Management -->
+      <div id="tabTop10" class="admin-tab-content hidden space-y-5">
+        <div class="glass-panel rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-black">🏆 إعدادات لوحة شرف الانضباط (Top 10)</h3>
+            <p class="text-xs text-muted">تحكم في إظهار اللوحة للطلاب، الترتيب التلقائي أو المثبتين يدوياً، ونقاط المكافأة</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="toggleTop10VisBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold border border-themed cursor-pointer"></button>
+            <button type="button" id="toggleTop10ModeBtn" class="btn-gold px-4 py-2 rounded-xl text-xs cursor-pointer"></button>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 overflow-x-auto">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="border-b border-themed text-muted">
+              <tr>
+                <th class="py-3 px-3">الطالب</th>
+                <th class="py-3 px-3">الفصل</th>
+                <th class="py-3 px-3 text-center">نقاط الانضباط</th>
+                <th class="py-3 px-3 text-center">نقاط المكافأة</th>
+                <th class="py-3 px-3 text-center">الإجمالي</th>
+                <th class="py-3 px-3 text-center">التثبيت / الاستبعاد</th>
+              </tr>
+            </thead>
+            <tbody id="adminTop10TableBody" class="divide-y divide-slate-700/30"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: Secure Delete & Enrollment Vault -->
+      <div id="tabSecurity" class="admin-tab-content hidden space-y-6">
+        <div class="p-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 flex items-center gap-3">
+          <span class="text-2xl">🔐</span>
+          <div class="text-xs sm:text-sm">
+            <strong class="text-gold block font-black">منطقة الحماية الأمنية المشددة:</strong>
+            <span>جميع عمليات الإضافة الإدارية أو حذف الطلاب والفصول محمية بكلمة مرور لوحة الإدارة وموثّقة في سجل الأمان منعاً لأي خطأ.</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Admin Add Student -->
+          <div class="lg:col-span-5 glass-panel rounded-3xl p-5 space-y-3.5">
+            <h3 class="text-base font-black text-accent">➕ إضافة طالب جديد إدارياً</h3>
+            <form id="adminSecureAddStudentForm" class="space-y-3">
+              <input type="text" id="secAddName" required placeholder="اسم الطالب رباعي" class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+              <select id="secAddClass" required class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold"></select>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input type="text" id="secAddCode" placeholder="الكود (اختياري)" class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+                <input type="text" id="secAddPin" maxlength="4" pattern="[0-9]{4}" required placeholder="رمز 4 أرقام" class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-black text-center" />
+              </div>
+              <input type="tel" id="secAddPhone" placeholder="واتساب ولي الأمر (اختياري)" class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" dir="ltr" />
+              <button type="submit" class="btn-accent w-full py-3 rounded-xl text-sm cursor-pointer">
+                🔐 إضافة الطالب (يتطلب كلمة المرور)
+              </button>
+            </form>
+          </div>
+
+          <!-- Delete Students -->
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-black text-rose-400">🗑️ حذف طالب من السجلات</h3>
+              <input type="text" id="secSearchStudent" placeholder="بحث بالاسم أو الكود..." class="themed-input rounded-xl px-3 py-1.5 text-xs font-bold" />
+            </div>
+            <div id="secStudentList" class="max-h-72 overflow-y-auto space-y-2 pr-1"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Delete Classes -->
+          <div class="lg:col-span-6 glass-panel rounded-3xl p-5 space-y-3">
+            <h3 class="text-base font-black text-rose-400">🏫 حذف فصل دراسي</h3>
+            <div id="secClassList" class="max-h-64 overflow-y-auto space-y-2 pr-1"></div>
+          </div>
+
+          <!-- Security Audit Log -->
+          <div class="lg:col-span-6 glass-panel rounded-3xl p-5 space-y-3">
+            <h3 class="text-base font-black text-gold">📜 سجل العمليات الأمنية (Audit Log)</h3>
+            <div id="securityAuditLogContainer" class="max-h-64 overflow-y-auto space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Settings, Security Password, Periods & Classes -->
+      <div id="tabSettings" class="admin-tab-content hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Active Period & Period Start Times -->
+          <div class="glass-panel rounded-3xl p-5 space-y-4">
+            <h3 class="text-base font-black text-accent">⏰ ضبط الحصة النشطة ومواعيد الحصص</h3>
+            <div>
+              <label class="block text-xs font-bold mb-1">الحصة النشطة الافتراضية للطلاب الآن:</label>
+              <select id="adminActivePeriodSelect" class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold"></select>
+            </div>
+            <div id="periodStartTimesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2"></div>
+            <button type="button" id="savePeriodTimesBtn" class="btn-accent w-full py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+              💾 حفظ مواعيد الحصص
+            </button>
+          </div>
+
+          <!-- Urgent Ticker & Change Admin Password -->
+          <div class="space-y-6">
+            <div class="glass-panel rounded-3xl p-5 space-y-3">
+              <h3 class="text-base font-black text-gold">📢 شريط الإعلانات المدرسية العاجلة</h3>
+              <input type="text" id="adminTickerInput" class="themed-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+              <button type="button" id="saveTickerBtn" class="btn-gold px-4 py-2 rounded-xl text-xs cursor-pointer">
+                تحديث الشريط فوراً
+              </button>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5 space-y-3">
+              <h3 class="text-base font-black text-rose-400">🔑 تغيير كلمة مرور لوحة الإدارة</h3>
+              <form id="changeAdminPasswordForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input type="password" id="oldAdminPass" required placeholder="الرمز الحالي" class="themed-input rounded-xl px-3 py-2 text-xs font-bold" />
+                <input type="password" id="newAdminPass" required minlength="4" placeholder="الرمز الجديد" class="themed-input rounded-xl px-3 py-2 text-xs font-bold" />
+                <button type="submit" class="btn-accent rounded-xl px-3 py-2 text-xs cursor-pointer">تغيير الرمز</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add New Class & Backup -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass-panel rounded-3xl p-5 space-y-3">
+            <h3 class="text-base font-black text-accent">🏫 إضافة فصل دراسي جديد</h3>
+            <form id="addClassForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <select id="newClassStageSelect" class="themed-input rounded-xl px-3 py-2.5 text-xs font-bold">
+                <option value="الصف الأول (بكالوريا)">الصف الأول (بكالوريا)</option>
+                <option value="الصف الثاني (ثانوي)">الصف الثاني (ثانوي)</option>
+                <option value="الصف الثاني (بكالوريا)">الصف الثاني (بكالوريا)</option>
+                <option value="الصف الثالث (ثانوي)">الصف الثالث (ثانوي)</option>
+              </select>
+              <input type="text" id="newClassNameInput" required placeholder="مثال: أولى ثامن (بكالوريا)" class="themed-input rounded-xl px-3 py-2.5 text-xs font-bold" />
+              <button type="submit" class="btn-accent rounded-xl px-3 py-2.5 text-xs cursor-pointer">➕ إضافة الفصل</button>
+            </form>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5 space-y-3">
+            <h3 class="text-base font-black text-gold">💾 النسخ الاحتياطي واستعادة البيانات</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" id="exportJsonBackupBtn" class="btn-accent px-4 py-2.5 rounded-xl text-xs cursor-pointer">
+                📥 تنزيل نسخة احتياطية (JSON)
+              </button>
+              <label class="btn-gold px-4 py-2.5 rounded-xl text-xs cursor-pointer">
+                📤 استعادة نسخة (JSON)
+                <input type="file" id="importJsonBackupInput" accept=".json" class="hidden" />
+              </label>
+              <button type="button" id="secureResetAllBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30 cursor-pointer">
+                ⚠️ تصفير السجلات
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== LUXURY DEVELOPER CREDIT FOOTER ==================== -->
+  <footer class="max-w-7xl mx-auto px-3 sm:px-6 mt-12 w-full">
+    <div class="dev-footer-card p-5 sm:p-6 shadow-2xl">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+        <div class="flex items-center gap-3.5 text-center sm:text-right">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-black shrink-0 shadow-lg" style="background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;">
+            A⁷
+          </div>
+          <div>
+            <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+              <span class="text-xs font-extrabold text-muted">هذا النظام مصمم ومطور بفخر بواسطة:</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">✔ مطور معتمد</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-black mt-0.5 bg-gradient-to-l from-sky-400 via-purple-400 to-amber-300 bg-clip-text text-transparent">
+              أسامة محمد أبو حمر — <span dir="ltr" class="font-mono tracking-wider">Apu⁷mr</span>
+            </h3>
+          </div>
+        </div>
+
+        <div class="text-center sm:text-left space-y-1">
+          <div class="text-xs font-extrabold text-accent">مدرسة الشهيد أحمد مالك الرسمية</div>
+          <div class="text-[11px] text-muted font-semibold" dir="ltr">
+            Developed &amp; Designed by Osama Mohamed Abu Hamar (Apu⁷mr) • All Rights Reserved © 2026
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden Print Container -->
+  <div id="printArea" class="hidden"></div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Admin Login Modal -->
+  <div id="adminLoginModal" class="custom-modal">
+    <div class="glass-panel rounded-3xl p-6 w-full max-w-sm space-y-4 border-2 border-themed">
+      <div class="text-center space-y-1">
+        <div class="text-3xl">🛡️</div>
+        <h3 class="text-lg font-black">دخول لوحة إدارة المدرسة</h3>
+        <p class="text-xs text-muted">أدخل رمز المرور الإداري (الافتراضي: <span class="text-accent font-black">1234</span>)</p>
+      </div>
+      <form id="adminLoginForm" class="space-y-3.5">
+        <input type="password" id="adminLoginPassInput" required placeholder="••••" class="themed-input w-full rounded-xl px-4 py-3 text-center text-xl font-black tracking-[0.5em]" />
+        <div class="flex gap-2.5">
+          <button type="submit" class="btn-accent flex-1 py-3 rounded-xl text-sm cursor-pointer">دخول</button>
+          <button type="button" data-close-modal="adminLoginModal" class="px-4 py-3 rounded-xl text-sm font-bold border border-themed cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Security Password Confirmation Modal -->
+  <div id="securityConfirmModal" class="custom-modal">
+    <div class="glass-panel rounded-3xl p-6 w-full max-w-md space-y-4 border-2 border-rose-500/40">
+      <div class="text-center space-y-1.5">
+        <div class="text-3xl">🔐</div>
+        <h3 id="secModalTitle" class="text-lg font-black text-rose-400">تأكيد أمني مطلوب</h3>
+        <p id="secModalDesc" class="text-xs text-muted leading-relaxed"></p>
+      </div>
+      <form id="securityConfirmForm" class="space-y-3.5">
+        <input type="password" id="secModalPassInput" required placeholder="أدخل كلمة مرور الإدارة" class="themed-input w-full rounded-xl px-4 py-3 text-center text-base font-black tracking-widest" />
+        <div class="flex gap-2.5">
+          <button type="submit" class="flex-1 py-3 rounded-xl text-sm font-black bg-rose-600 text-white hover:bg-rose-500 cursor-pointer">تأكيد وتنفيذ</button>
+          <button type="button" data-close-modal="securityConfirmModal" class="px-4 py-3 rounded-xl text-sm font-bold border border-themed cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. RESILIENT STORAGE ENGINE (SafeStore)
+      // =========================================================================
+      const memoryStorage = {};
+      const SafeStore = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw !== null ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : fallback;
+          }
+        },
+        set(key, value) {
+          memoryStorage[key] = value;
+          try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+          } catch (e) {}
+        }
+      };
+
+      // =========================================================================
+      // 2. 3D METALLIC & GLASS SCHOOL SVG EMBLEM, FAVICON & PWA MANIFEST
+      // =========================================================================
+      const SCHOOL_3D_LOGO_SVG = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="w-full h-full">
+          <defs>
+            <linearGradient id="rim3D" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#bae6fd"/>
+              <stop offset="45%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+            <linearGradient id="shieldBody3D" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#1e3a8a"/>
+              <stop offset="50%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#060b14"/>
+            </linearGradient>
+            <linearGradient id="goldStar3D" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="45%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+            <linearGradient id="bookLeft3D" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+            <linearGradient id="bookRight3D" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7dd3fc"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+            <filter id="dropShadow3D" x="-15%" y="-15%" width="130%" height="135%">
+              <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.6"/>
+            </filter>
+          </defs>
+
+          <!-- Outer 3D Bevel Shield -->
+          <path d="M60 6 L104 22 V55 C104 84 84 103 60 113 C36 103 16 84 16 55 V22 Z"
+                fill="url(#rim3D)" filter="url(#dropShadow3D)"/>
+          <!-- Inner Deep 3D Navy Shield -->
+          <path d="M60 12 L98 26 V55 C98 80 80 97 60 106 C40 97 22 80 22 55 V26 Z"
+                fill="url(#shieldBody3D)"/>
+          <!-- Glossy Top Highlight -->
+          <path d="M60 12 L98 26 V42 Q60 52 22 42 V26 Z"
+                fill="#ffffff" fill-opacity="0.08"/>
+
+          <!-- 3D Metallic Gold Star -->
+          <polygon points="60,20 65,33 79,33 68,41 72,54 60,46 48,54 52,41 41,33 55,33"
+                   fill="url(#goldStar3D)" stroke="#fef9c3" stroke-width="0.8" filter="url(#dropShadow3D)"/>
+
+          <!-- 3D Open Book Cover Base -->
+          <path d="M30 66 Q45 60 60 67 Q75 60 90 66 V87 Q75 81 60 88 Q45 81 30 87 Z"
+                fill="#0369a1" filter="url(#dropShadow3D)"/>
+          <!-- 3D Left Page -->
+          <path d="M33 62 Q46 57 60 64 V83 Q46 77 33 82 Z"
+                fill="url(#bookLeft3D)"/>
+          <!-- 3D Right Page -->
+          <path d="M87 62 Q74 57 60 64 V83 Q74 77 87 82 Z"
+                fill="url(#bookRight3D)"/>
+          <!-- Center Spine Shadow -->
+          <line x1="60" y1="64" x2="60" y2="83" stroke="#0c4a6e" stroke-width="2"/>
+        </svg>
+      `;
+
+      function injectBrandingAndPWA() {
+        const headerLogo = document.getElementById('headerLogoContainer');
+        if (headerLogo) headerLogo.innerHTML = `<img src="data:image/png;base64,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" alt="شعار مدرسة الشهيد أحمد مالك" class="w-full h-full object-cover rounded-xl" />`;
+
+        const encodedSvg = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SCHOOL_3D_LOGO_SVG.trim());
+        const favicon = document.getElementById('appFavicon');
+        const appleIcon = document.getElementById('appleTouchIcon');
+        if (favicon) favicon.href = encodedSvg;
+        if (appleIcon) appleIcon.href = encodedSvg;
+
+        try {
+          const manifestObj = {
+            name: 'مدرسة الشهيد أحمد مالك — تصميم Apu⁷mr',
+            short_name: 'الشهيد أحمد مالك',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#0b0f19',
+            theme_color: '#38bdf8',
+            icons: [{ src: encodedSvg, sizes: '192x192 512x512', type: 'image/svg+xml' }]
+          };
+          const manifestEl = document.getElementById('pwaManifest');
+          if (manifestEl) {
+            manifestEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+          }
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 3. DEFAULT DATA & STATE INITIALIZATION
+      // =========================================================================
+      const PERIODS = [
+        { id: 1, name: 'الحصة الأولى', short: 'ح1', defaultTime: '08:00' },
+        { id: 2, name: 'الحصة الثانية', short: 'ح2', defaultTime: '08:45' },
+        { id: 3, name: 'الحصة الثالثة', short: 'ح3', defaultTime: '09:30' },
+        { id: 4, name: 'الحصة الرابعة', short: 'ح4', defaultTime: '10:30' },
+        { id: 5, name: 'الحصة الخامسة', short: 'ح5', defaultTime: '11:15' },
+        { id: 6, name: 'الحصة السادسة', short: 'ح6', defaultTime: '12:00' },
+        { id: 7, name: 'الحصة السابعة', short: 'ح7', defaultTime: '12:45' }
+      ];
+
+      const DEFAULT_CLASSES = [
+        { id: 'c1', stage: 'الصف الأول (بكالوريا)', name: 'أولى أول (بكالوريا)' },
+        { id: 'c2', stage: 'الصف الأول (بكالوريا)', name: 'أولى ثاني (بكالوريا)' },
+        { id: 'c3', stage: 'الصف الأول (بكالوريا)', name: 'أولى ثالث (بكالوريا)' },
+        { id: 'c4', stage: 'الصف الأول (بكالوريا)', name: 'أولى رابع (بكالوريا)' },
+        { id: 'c5', stage: 'الصف الأول (بكالوريا)', name: 'أولى خامس (بكالوريا)' },
+        { id: 'c6', stage: 'الصف الأول (بكالوريا)', name: 'أولى سادس (بكالوريا)' },
+        { id: 'c7', stage: 'الصف الأول (بكالوريا)', name: 'أولى سابع (بكالوريا)' },
+        { id: 'c8', stage: 'الصف الثاني (ثانوي)', name: 'تانية أول (ثانوي)' },
+        { id: 'c9', stage: 'الصف الثاني (ثانوي)', name: 'تانية ثاني (ثانوي)' },
+        { id: 'c10', stage: 'الصف الثاني (ثانوي)', name: 'تانية ثالث (ثانوي)' },
+        { id: 'c11', stage: 'الصف الثاني (ثانوي)', name: 'تانية رابع (ثانوي)' },
+        { id: 'c12', stage: 'الصف الثاني (ثانوي)', name: 'تانية خامس (ثانوي)' },
+        { id: 'c13', stage: 'الصف الثاني (ثانوي)', name: 'تانية سادس (ثانوي)' },
+        { id: 'c14', stage: 'الصف الثاني (بكالوريا)', name: 'تانية أول (بكالوريا)' },
+        { id: 'c15', stage: 'الصف الثاني (بكالوريا)', name: 'تانية ثاني (بكالوريا)' },
+        { id: 'c16', stage: 'الصف الثاني (بكالوريا)', name: 'تانية ثالث (بكالوريا)' },
+        { id: 'c17', stage: 'الصف الثاني (بكالوريا)', name: 'تانية رابع (بكالوريا)' },
+        { id: 'c18', stage: 'الصف الثاني (بكالوريا)', name: 'تانية خامس (بكالوريا)' },
+        { id: 'c19', stage: 'الصف الثاني (بكالوريا)', name: 'تانية سادس (بكالوريا)' }
+      ];
+
+      function getTodayISO() {
+        const d = new Date();
+        const offset = d.getTimezoneOffset();
+        const local = new Date(d.getTime() - offset * 60000);
+        return local.toISOString().split('T')[0];
+      }
+
+      function getDateOffsetISO(daysAgo) {
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        const offset = d.getTimezoneOffset();
+        const local = new Date(d.getTime() - offset * 60000);
+        return local.toISOString().split('T')[0];
+      }
+
+      const DEFAULT_STUDENTS = [
+        { id: 'AM-101', name: 'أسامة محمد أبو حمر', className: 'أولى أول (بكالوريا)', pin: '1111', phone: '01012345678', bonusPoints: 20, pinnedTop: true, excludedTop: false },
+        { id: 'AM-102', name: 'يوسف خالد إبراهيم حسن', className: 'أولى ثاني (بكالوريا)', pin: '2222', phone: '01023456789', bonusPoints: 12, pinnedTop: false, excludedTop: false },
+        { id: 'AM-103', name: 'مريم طارق سعيد محمد', className: 'أولى ثالث (بكالوريا)', pin: '3333', phone: '01112345678', bonusPoints: 14, pinnedTop: false, excludedTop: false },
+        { id: 'AM-104', name: 'سلمى عمرو مصطفى علي', className: 'تانية أول (بكالوريا)', pin: '4444', phone: '01212345678', bonusPoints: 10, pinnedTop: false, excludedTop: false },
+        { id: 'AM-105', name: 'عمر وليد حسين فتحي', className: 'تانية ثاني (ثانوي)', pin: '5555', phone: '01512345678', bonusPoints: 8, pinnedTop: false, excludedTop: false },
+        { id: 'AM-106', name: 'نور الهدى أشرف كامل', className: 'أولى رابع (بكالوريا)', pin: '6666', phone: '01098765432', bonusPoints: 11, pinnedTop: false, excludedTop: false },
+        { id: 'AM-107', name: 'كريم هاني صلاح الدين', className: 'تانية ثالث (بكالوريا)', pin: '7777', phone: '01198765432', bonusPoints: 9, pinnedTop: false, excludedTop: false },
+        { id: 'AM-108', name: 'ملك ياسر عبد العزيز', className: 'أولى خامس (بكالوريا)', pin: '8888', phone: '01298765432', bonusPoints: 7, pinnedTop: false, excludedTop: false },
+        { id: 'AM-109', name: 'زياد سامح نبيل عوض', className: 'تانية رابع (ثانوي)', pin: '9999', phone: '01055544433', bonusPoints: 6, pinnedTop: false, excludedTop: false },
+        { id: 'AM-110', name: 'حبيبة إيهاب مجدي شوقي', className: 'أولى سابع (بكالوريا)', pin: '1234', phone: '01155544433', bonusPoints: 13, pinnedTop: false, excludedTop: false }
+      ];
+
+      const DEFAULT_WARNING_RULES = [
+        { id: 'w1', title: 'إنذار أول بالغياب', days: 7, type: 'separate' },
+        { id: 'w2', title: 'إنذار ثانٍ بالغياب المتصل', days: 12, type: 'consecutive' },
+        { id: 'w3', title: 'إنذار نهائي وفصل قيد', days: 15, type: 'consecutive' }
+      ];
+
+      let state = {
+        theme: SafeStore.get('am_theme', 'sky'),
+        adminPass: SafeStore.get('am_admin_pass', '1234'),
+        isAdminLoggedIn: false,
+        regOpen: SafeStore.get('am_reg_open', true),
+        activePeriod: SafeStore.get('am_active_period', 1),
+        periodTimes: SafeStore.get('am_period_times', { 1: '08:00', 2: '08:45', 3: '09:30', 4: '10:30', 5: '11:15', 6: '12:00', 7: '12:45' }),
+        tickerText: SafeStore.get('am_ticker', 'أهلاً بكم في المنظومة الإلكترونية لمدرسة الشهيد أحمد مالك — تصميم وتطوير: أسامة محمد أبو حمر (Apu⁷mr) — يرجى إثبات الحضور في بداية كل حصة بالرمز السري الخاص بك.'),
+        classes: SafeStore.get('am_classes', DEFAULT_CLASSES),
+        students: SafeStore.get('am_students', DEFAULT_STUDENTS),
+        attendance: SafeStore.get('am_attendance', null),
+        warningRules: SafeStore.get('am_warning_rules', DEFAULT_WARNING_RULES),
+        top10Config: SafeStore.get('am_top10_cfg', { visible: true, manualOnly: false }),
+        auditLog: SafeStore.get('am_audit_log', []),
+        pendingSecurityCallback: null
+      };
+
+      if (!state.attendance) {
+        const today = getTodayISO();
+        state.attendance = {
+          [today]: {
+            'AM-101': { 1: { status: 'present', time: '07:58' }, 2: { status: 'present', time: '08:44' } },
+            'AM-103': { 1: { status: 'present', time: '07:59' } },
+            'AM-110': { 1: { status: 'late', time: '08:12' } },
+            'AM-104': { 1: { status: 'excused', time: 'عذر' } }
+          }
+        };
+        SafeStore.set('am_attendance', state.attendance);
+      }
+
+      function saveAll() {
+        SafeStore.set('am_theme', state.theme);
+        SafeStore.set('am_admin_pass', state.adminPass);
+        SafeStore.set('am_reg_open', state.regOpen);
+        SafeStore.set('am_active_period', state.activePeriod);
+        SafeStore.set('am_period_times', state.periodTimes);
+        SafeStore.set('am_ticker', state.tickerText);
+        SafeStore.set('am_classes', state.classes);
+        SafeStore.set('am_students', state.students);
+        SafeStore.set('am_attendance', state.attendance);
+        SafeStore.set('am_warning_rules', state.warningRules);
+        SafeStore.set('am_top10_cfg', state.top10Config);
+        SafeStore.set('am_audit_log', state.auditLog);
+      }
+
+      // =========================================================================
+      // 4. UI UTILITIES: TOASTS, MODALS, THEME SWITCHER, CLOCK
+      // =========================================================================
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const colors = {
+          success: 'border-emerald-500 bg-slate-900/95 text-emerald-300',
+          error: 'border-rose-500 bg-slate-900/95 text-rose-300',
+          info: 'border-sky-400 bg-slate-900/95 text-sky-300'
+        };
+        const icons = { success: '✅', error: '⚠️', info: 'ℹ️' };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto border-r-4 ${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-extrabold flex items-center gap-2.5 transition-all duration-300`;
+        el.innerHTML = `<span>${icons[type] || 'ℹ️'}</span><span>${message}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-8px)';
+          setTimeout(() => el.remove(), 300);
+        }, 3400);
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.add('active');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.remove('active');
+      }
+
+      function applyTheme(themeKey) {
+        state.theme = themeKey;
+        document.documentElement.setAttribute('data-theme', themeKey);
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+          const isSelected = btn.getAttribute('data-set-theme') === themeKey;
+          btn.style.background = isSelected ? 'var(--accent)' : 'transparent';
+          btn.style.color = isSelected ? 'var(--accent-fg)' : 'var(--text)';
+        });
+        SafeStore.set('am_theme', themeKey);
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const clockEl = document.getElementById('liveClockDisplay');
+        const dateEl = document.getElementById('liveDateDisplay');
+        if (clockEl) {
+          clockEl.textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        if (dateEl) {
+          dateEl.textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        }
+      }
+
+      // =========================================================================
+      // 5. QR GENERATOR & DIGITAL RECEIPT PNG DOWNLOAD
+      // =========================================================================
+      function drawDeterministicQR(canvas, seedText) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const size = canvas.width;
+        const cells = 21;
+        const cellSize = size / cells;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+
+        let hash = 0;
+        for (let i = 0; i < seedText.length; i++) {
+          hash = ((hash << 5) - hash) + seedText.charCodeAt(i);
+          hash |= 0;
+        }
+
+        ctx.fillStyle = '#0f172a';
+        const drawFinder = (ox, oy) => {
+          ctx.fillRect(ox * cellSize, oy * cellSize, 7 * cellSize, 7 * cellSize);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect((ox + 1) * cellSize, (oy + 1) * cellSize, 5 * cellSize, 5 * cellSize);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect((ox + 2) * cellSize, (oy + 2) * cellSize, 3 * cellSize, 3 * cellSize);
+        };
+        drawFinder(0, 0);
+        drawFinder(cells - 7, 0);
+        drawFinder(0, cells - 7);
+
+        for (let r = 0; r < cells; r++) {
+          for (let c = 0; c < cells; c++) {
+            const inFinder = (r < 8 && c < 8) || (r < 8 && c >= cells - 8) || (r >= cells - 8 && c < 8);
+            if (inFinder) continue;
+            const val = Math.abs(Math.sin(hash + r * 31 + c * 17));
+            if (val > 0.48) {
+              ctx.fillRect(c * cellSize, r * cellSize, cellSize, cellSize);
+            }
+          }
+        }
+      }
+
+      function showDigitalReceipt(student, periodLabel, statusText, timeText) {
+        const box = document.getElementById('digitalReceiptBox');
+        if (!box) return;
+        document.getElementById('receiptStudentName').textContent = student.name;
+        document.getElementById('receiptStudentClass').textContent = `الصف / الفصل: ${student.className}`;
+        document.getElementById('receiptStudentCode').textContent = `الكود: ${student.id}`;
+        document.getElementById('receiptPeriodBadge').textContent = `${periodLabel} — ${statusText}`;
+        document.getElementById('receiptTimestamp').textContent = `📅 التاريخ: ${getTodayISO()} | 🕒 وقت التوقيع: ${timeText}`;
+        drawDeterministicQR(document.getElementById('receiptQrCanvas'), `${student.id}|${periodLabel}|${getTodayISO()}`);
+        box.classList.remove('hidden');
+      }
+
+      function exportIdCardAsPng() {
+        const name = document.getElementById('receiptStudentName').textContent;
+        const cls = document.getElementById('receiptStudentClass').textContent;
+        const code = document.getElementById('receiptStudentCode').textContent;
+        const badge = document.getElementById('receiptPeriodBadge').textContent;
+        const ts = document.getElementById('receiptTimestamp').textContent;
+
+        const c = document.createElement('canvas');
+        c.width = 720;
+        c.height = 400;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = '#0b0f19';
+        ctx.fillRect(0, 0, 720, 400);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(14, 14, 692, 372);
+
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 22px Cairo, sans-serif';
+        ctx.fillText('مدرسة الشهيد أحمد مالك — بطاقة حضور رقمية', 675, 65);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 30px Cairo, sans-serif';
+        ctx.fillText(name, 675, 130);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = 'bold 20px Cairo, sans-serif';
+        ctx.fillText(cls, 675, 175);
+        ctx.fillText(code, 675, 215);
+
+        ctx.fillStyle = '#34d399';
+        ctx.fillText(badge, 675, 265);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 18px Cairo, sans-serif';
+        ctx.fillText(ts, 675, 315);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 14px Cairo, sans-serif';
+        ctx.fillText('تصميم وتطوير: أسامة محمد أبو حمر (Apu⁷mr)', 675, 360);
+
+        const qrSource = document.getElementById('receiptQrCanvas');
+        if (qrSource) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(45, 115, 160, 160);
+          ctx.drawImage(qrSource, 55, 125, 140, 140);
+        }
+
+        const link = document.createElement('a');
+        link.download = `بطاقة_${name}.png`;
+        link.href = c.toDataURL('image/png');
+        link.click();
+        showToast('تم حفظ البطاقة الرقمية كصورة بنجاح!');
+      }
+
+      // =========================================================================
+      // 6. RENDERING FUNCTIONS (CLASSES, STUDENTS, TOP 10, ADMIN MATRIX)
+      // =========================================================================
+      function populateAllClassSelects() {
+        const grouped = {};
+        state.classes.forEach(c => {
+          if (!grouped[c.stage]) grouped[c.stage] = [];
+          grouped[c.stage].push(c);
+        });
+
+        const buildOptions = (includeAllLabel) => {
+          let html = includeAllLabel ? `<option value="ALL">${includeAllLabel}</option>` : '';
+          Object.keys(grouped).forEach(stage => {
+            html += `<optgroup label="${stage}">`;
+            grouped[stage].forEach(c => {
+              html += `<option value="${c.name}">${c.name}</option>`;
+            });
+            html += `</optgroup>`;
+          });
+          return html;
+        };
+
+        const checkInCls = document.getElementById('checkInClassFilter');
+        const regCls = document.getElementById('regClassSelect');
+        const adminCls = document.getElementById('adminClassFilter');
+        const secAddCls = document.getElementById('secAddClass');
+
+        if (checkInCls) checkInCls.innerHTML = buildOptions('جميع الفصول المقيدة');
+        if (regCls) regCls.innerHTML = buildOptions(null);
+        if (adminCls) adminCls.innerHTML = buildOptions('جميع الفصول');
+        if (secAddCls) secAddCls.innerHTML = buildOptions(null);
+      }
+
+      function populateStudentDropdown() {
+        const clsFilter = document.getElementById('checkInClassFilter')?.value || 'ALL';
+        const sel = document.getElementById('checkInStudentSelect');
+        if (!sel) return;
+        const currentVal = sel.value;
+
+        const filtered = state.students.filter(s => clsFilter === 'ALL' || s.className === clsFilter);
+        let html = `<option value="">-- اختر اسمك (${filtered.length} طالب) --</option>`;
+        filtered.forEach(s => {
+          html += `<option value="${s.id}">${s.name} (${s.id}) - ${s.className}</option>`;
+        });
+        sel.innerHTML = html;
+        if (filtered.some(s => s.id === currentVal)) {
+          sel.value = currentVal;
+        }
+        updateStudent7PeriodBar();
+      }
+
+      function updateStudent7PeriodBar() {
+        const studentId = document.getElementById('checkInStudentSelect')?.value;
+        const bar = document.getElementById('student7PeriodBar');
+        const pills = document.getElementById('student7PeriodPills');
+        const summary = document.getElementById('studentTodaySummaryText');
+        if (!bar || !pills) return;
+
+        if (!studentId) {
+          bar.classList.add('hidden');
+          return;
+        }
+
+        bar.classList.remove('hidden');
+        const today = getTodayISO();
+        const dayRecord = (state.attendance[today] && state.attendance[today][studentId]) || {};
+        let attendedCount = 0;
+
+        pills.innerHTML = PERIODS.map(p => {
+          const rec = dayRecord[p.id];
+          let bg = 'bg-slate-800/70 text-slate-400 border-slate-700';
+          let icon = '⏳';
+          if (rec) {
+            if (rec.status === 'present') { bg = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'; icon = '🟢'; attendedCount++; }
+            else if (rec.status === 'late') { bg = 'bg-amber-500/20 text-amber-300 border-amber-500/40'; icon = '🟡'; attendedCount++; }
+            else if (rec.status === 'excused') { bg = 'bg-sky-500/20 text-sky-300 border-sky-500/40'; icon = '🔵'; attendedCount++; }
+          }
+          return `
+            <div class="p-1.5 rounded-xl border ${bg} flex flex-col items-center justify-center">
+              <span class="text-[11px] font-black">${p.short}</span>
+              <span class="text-xs mt-0.5">${icon}</span>
+            </div>
+          `;
+        }).join('');
+
+        if (summary) summary.textContent = `${attendedCount} / 7 حصص مسجلة اليوم`;
+      }
+
+      function populatePeriodDropdowns() {
+        const checkInPer = document.getElementById('checkInPeriodSelect');
+        const adminActivePer = document.getElementById('adminActivePeriodSelect');
+        const adminViewPer = document.getElementById('adminPeriodViewFilter');
+
+        const opts = PERIODS.map(p => `<option value="${p.id}">${p.name} (${state.periodTimes[p.id] || p.defaultTime})</option>`).join('');
+        if (checkInPer) {
+          checkInPer.innerHTML = opts;
+          checkInPer.value = String(state.activePeriod);
+        }
+        if (adminActivePer) {
+          adminActivePer.innerHTML = opts;
+          adminActivePer.value = String(state.activePeriod);
+        }
+        if (adminViewPer) {
+          adminViewPer.innerHTML = `<option value="ALL">عرض جميع الحصص (1 - 7)</option>` + opts;
+        }
+
+        const activeObj = PERIODS.find(p => p.id === Number(state.activePeriod)) || PERIODS[0];
+        const badge = document.getElementById('activePeriodBadge');
+        if (badge) badge.textContent = `${activeObj.name} (${state.periodTimes[activeObj.id] || activeObj.defaultTime})`;
+      }
+
+      function computeStudentPoints(student) {
+        let periodPts = 0;
+        Object.values(state.attendance).forEach(dayMap => {
+          const stRec = dayMap[student.id];
+          if (stRec) {
+            Object.values(stRec).forEach(pRec => {
+              if (pRec.status === 'present') periodPts += 2;
+              else if (pRec.status === 'late') periodPts += 1;
+            });
+          }
+        });
+        return periodPts + (Number(student.bonusPoints) || 0);
+      }
+
+      function getTop10Students() {
+        let eligible = state.students.filter(s => !s.excludedTop);
+        if (state.top10Config.manualOnly) {
+          eligible = eligible.filter(s => s.pinnedTop);
+        }
+        return eligible
+          .map(s => ({ ...s, totalScore: computeStudentPoints(s) }))
+          .sort((a, b) => {
+            if (a.pinnedTop && !b.pinnedTop) return -1;
+            if (!a.pinnedTop && b.pinnedTop) return 1;
+            return b.totalScore - a.totalScore;
+          })
+          .slice(0, 10);
+      }
+
+      function renderPublicTop10() {
+        const panel = document.getElementById('publicTop10Panel');
+        const list = document.getElementById('publicTop10List');
+        if (!panel || !list) return;
+
+        if (!state.top10Config.visible) {
+          panel.classList.add('hidden');
+          return;
+        }
+        panel.classList.remove('hidden');
+
+        const top = getTop10Students();
+        if (top.length === 0) {
+          list.innerHTML = `<div class="text-center text-xs text-muted py-6">لا يوجد طلاب معروضون في لوحة الشرف حالياً.</div>`;
+          return;
+        }
+
+        const medals = ['🥇', '🥈', '🥉'];
+        list.innerHTML = top.map((s, idx) => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-themed" style="background: var(--input-bg);">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${idx < 3 ? 'btn-gold' : 'border border-themed text-accent'}">
+                ${medals[idx] || (idx + 1)}
+              </span>
+              <div class="truncate">
+                <div class="text-xs sm:text-sm font-black truncate">${s.name} ${s.pinnedTop ? '📌' : ''}</div>
+                <div class="text-[11px] text-muted font-semibold truncate">${s.className}</div>
+              </div>
+            </div>
+            <span class="text-xs font-black text-accent px-2.5 py-1 rounded-lg bg-sky-500/15 shrink-0">
+              ${s.totalScore} نقطة
+            </span>
+          </div>
+        `).join('');
+      }
+
+      function syncRegistrationUI() {
+        const badge = document.getElementById('regStatusBadge');
+        const closedBox = document.getElementById('registrationClosedNotice');
+        const regForm = document.getElementById('studentRegisterForm');
+        const toggleBtn = document.getElementById('toggleRegistrationBtn');
+        const tickerEl = document.getElementById('urgentTickerDisplay');
+        const tickerInput = document.getElementById('adminTickerInput');
+
+        if (tickerEl) tickerEl.textContent = state.tickerText;
+        if (tickerInput) tickerInput.value = state.tickerText;
+
+        if (state.regOpen) {
+          if (badge) {
+            badge.textContent = 'باب التسجيل مفتوح';
+            badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+          }
+          if (closedBox) closedBox.classList.add('hidden');
+          if (regForm) regForm.classList.remove('hidden');
+          if (toggleBtn) {
+            toggleBtn.textContent = '🔒 إغلاق باب التسجيل الآن';
+            toggleBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30 hover:bg-rose-500/30 cursor-pointer';
+          }
+        } else {
+          if (badge) {
+            badge.textContent = 'التسجيل مغلق (حضور فقط)';
+            badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30';
+          }
+          if (closedBox) closedBox.classList.remove('hidden');
+          if (regForm) regForm.classList.add('hidden');
+          if (toggleBtn) {
+            toggleBtn.textContent = '🔓 فتح باب التسجيل للطلاب';
+            toggleBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/30 cursor-pointer';
+          }
+        }
+      }
+
+      // =========================================================================
+      // 7. ADMIN ATTENDANCE TABLE, ANALYTICS & CYCLING STATUS
+      // =========================================================================
+      function renderAdminAttendanceTable() {
+        const dateVal = document.getElementById('adminDateFilter')?.value || getTodayISO();
+        const clsVal = document.getElementById('adminClassFilter')?.value || 'ALL';
+        const perVal = document.getElementById('adminPeriodViewFilter')?.value || 'ALL';
+        const q = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+
+        const dayMap = state.attendance[dateVal] || {};
+        const visiblePeriods = perVal === 'ALL' ? PERIODS : PERIODS.filter(p => String(p.id) === perVal);
+
+        const filteredStudents = state.students.filter(s => {
+          const matchCls = clsVal === 'ALL' || s.className === clsVal;
+          const matchQuery = !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+          return matchCls && matchQuery;
+        });
+
+        let presentSlots = 0;
+        let lateExcusedSlots = 0;
+        const periodCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
+
+        filteredStudents.forEach(s => {
+          const rec = dayMap[s.id] || {};
+          PERIODS.forEach(p => {
+            if (rec[p.id] && rec[p.id].status !== 'absent') {
+              periodCounts[p.id]++;
+            }
+          });
+          visiblePeriods.forEach(p => {
+            if (rec[p.id]?.status === 'present') presentSlots++;
+            else if (rec[p.id]?.status === 'late' || rec[p.id]?.status === 'excused') lateExcusedSlots++;
+          });
+        });
+
+        const totalPossible = filteredStudents.length * visiblePeriods.length;
+        const rate = totalPossible > 0 ? Math.round(((presentSlots + lateExcusedSlots) / totalPossible) * 100) : 0;
+
+        document.getElementById('statTotalStudents').textContent = filteredStudents.length;
+        document.getElementById('statPresentSlots').textContent = presentSlots;
+        document.getElementById('statLateExcusedSlots').textContent = lateExcusedSlots;
+        document.getElementById('statAttendanceRate').textContent = `${rate}%`;
+        document.getElementById('tableCountBadge').textContent = `${filteredStudents.length} طالب`;
+
+        // Render 7-period analytics bar chart
+        const barsBox = document.getElementById('periodAnalyticsBars');
+        if (barsBox) {
+          const denom = Math.max(1, filteredStudents.length);
+          barsBox.innerHTML = PERIODS.map(p => {
+            const pct = Math.round((periodCounts[p.id] / denom) * 100);
+            const barH = Math.max(12, pct);
+            return `
+              <div class="flex flex-col items-center gap-1 h-full justify-end">
+                <span class="text-[10px] font-black text-accent">${pct}%</span>
+                <div class="w-full max-w-[34px] rounded-t-lg transition-all duration-300" style="height: ${barH}%; background: var(--accent);"></div>
+                <span class="text-[10px] font-bold text-muted">${p.short}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const thead = document.getElementById('attendanceTableHead');
+        thead.innerHTML = `
+          <tr>
+            <th class="py-3 px-3">الكود</th>
+            <th class="py-3 px-3">اسم الطالب</th>
+            <th class="py-3 px-3">الصف والفصل</th>
+            ${visiblePeriods.map(p => `<th class="py-3 px-2 text-center">${p.short}</th>`).join('')}
+            <th class="py-3 px-3 text-center">إجمالي اليوم</th>
+          </tr>
+        `;
+
+        const tbody = document.getElementById('attendanceTableBody');
+        if (filteredStudents.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="${4 + visiblePeriods.length}" class="py-8 text-center text-muted font-bold">لا توجد بيانات مطابقة للبحث.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filteredStudents.map(s => {
+          const rec = dayMap[s.id] || {};
+          let dayAttended = 0;
+          PERIODS.forEach(p => {
+            if (rec[p.id] && rec[p.id].status !== 'absent') dayAttended++;
+          });
+
+          const cells = visiblePeriods.map(p => {
+            const cell = rec[p.id];
+            const st = cell ? cell.status : 'absent';
+            let badge = `<span class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 font-bold text-[11px]">غائب</span>`;
+            if (st === 'present') badge = `<span class="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[11px]">حاضر</span>`;
+            else if (st === 'late') badge = `<span class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-400 font-bold text-[11px]">متأخر</span>`;
+            else if (st === 'excused') badge = `<span class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-400 font-bold text-[11px]">عذر</span>`;
+
+            return `
+              <td class="py-2.5 px-1.5 text-center">
+                <button type="button" data-cycle-student="${s.id}" data-cycle-period="${p.id}" class="cycle-status-btn hover:scale-105 transition cursor-pointer">
+                  ${badge}
+                </button>
+              </td>
+            `;
+          }).join('');
+
+          return `
+            <tr class="hover:bg-sky-500/5 transition">
+              <td class="py-2.5 px-3 font-mono font-bold text-accent">${s.id}</td>
+              <td class="py-2.5 px-3 font-extrabold">${s.name}</td>
+              <td class="py-2.5 px-3 text-muted font-semibold">${s.className}</td>
+              ${cells}
+              <td class="py-2.5 px-3 text-center font-black text-accent">${dayAttended} / 7</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function cycleAttendanceCell(studentId, periodId) {
+        const dateVal = document.getElementById('adminDateFilter')?.value || getTodayISO();
+        if (!state.attendance[dateVal]) state.attendance[dateVal] = {};
+        if (!state.attendance[dateVal][studentId]) state.attendance[dateVal][studentId] = {};
+
+        const order = ['present', 'late', 'excused', 'absent'];
+        const current = state.attendance[dateVal][studentId][periodId]?.status || 'absent';
+        const next = order[(order.indexOf(current) + 1) % order.length];
+
+        if (next === 'absent') {
+          delete state.attendance[dateVal][studentId][periodId];
+        } else {
+          state.attendance[dateVal][studentId][periodId] = {
+            status: next,
+            time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+          };
+        }
+        saveAll();
+        renderAdminAttendanceTable();
+        renderPublicTop10();
+      }
+
+      // =========================================================================
+      // 8. WARNINGS & DISMISSAL ENGINE (CONSECUTIVE VS SEPARATE DAYS)
+      // =========================================================================
+      function calculateAbsenceMetrics(studentId) {
+        const recordedDates = Object.keys(state.attendance).sort();
+        let separateAbsent = 0;
+        let maxConsecutive = 0;
+        let currentStreak = 0;
+
+        recordedDates.forEach(dateStr => {
+          const dayMap = state.attendance[dateStr] || {};
+          if (Object.keys(dayMap).length === 0) return;
+
+          const stDay = dayMap[studentId] || {};
+          const attendedAny = Object.values(stDay).some(p => p.status === 'present' || p.status === 'late' || p.status === 'excused');
+          if (!attendedAny) {
+            separateAbsent++;
+            currentStreak++;
+            if (currentStreak > maxConsecutive) maxConsecutive = currentStreak;
+          } else {
+            currentStreak = 0;
+          }
+        });
+
+        return { separateAbsent, maxConsecutive };
+      }
+
+      function renderWarningsTab() {
+        const rulesList = document.getElementById('activeWarningRulesList');
+        if (rulesList) {
+          rulesList.innerHTML = state.warningRules.map(r => `
+            <div class="flex items-center justify-between p-3 rounded-xl border border-themed" style="background: var(--input-bg);">
+              <div>
+                <div class="text-xs sm:text-sm font-black">${r.title}</div>
+                <div class="text-[11px] text-accent font-bold">
+                  الحد: ${r.days} يوم (${r.type === 'consecutive' ? 'غياب متصل' : 'غياب منفصل'})
+                </div>
+              </div>
+              <button type="button" data-del-rule="${r.id}" class="del-rule-btn text-xs font-bold text-rose-400 hover:underline cursor-pointer">حذف</button>
+            </div>
+          `).join('');
+        }
+
+        const container = document.getElementById('flaggedStudentsContainer');
+        if (!container) return;
+
+        const flagged = [];
+        state.students.forEach(st => {
+          const metrics = calculateAbsenceMetrics(st.id);
+          const matchedRules = state.warningRules.filter(r => {
+            if (r.type === 'consecutive') return metrics.maxConsecutive >= r.days;
+            return metrics.separateAbsent >= r.days;
+          });
+          if (matchedRules.length > 0) {
+            flagged.push({ student: st, metrics, matchedRules });
+          }
+        });
+
+        if (flagged.length === 0) {
+          container.innerHTML = `<div class="p-6 text-center text-xs text-muted rounded-2xl border border-themed">🎉 لا يوجد طلاب تجاوزوا حدود الغياب المقررة حالياً.</div>`;
+          return;
+        }
+
+        container.innerHTML = flagged.map(({ student, metrics, matchedRules }) => {
+          const highestRule = matchedRules[matchedRules.length - 1];
+          const waText = encodeURIComponent(
+            `إخطار رسمي من إدارة مدرسة الشهيد أحمد مالك\nولي أمر الطالب: ${student.name} (${student.className})\nنحيط سيادتكم علماً باستحقاق الطالب لـ: (${highestRule.title}) نظراً لتغيبه ${metrics.maxConsecutive} يوم متصل و ${metrics.separateAbsent} يوم منفصل.\nيرجى سرعة الحضور لمقر المدرسة.`
+          );
+          const waPhone = (student.phone || '').replace(/^0/, '20');
+          return `
+            <div class="p-4 rounded-2xl border border-rose-500/35 bg-rose-500/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="text-sm font-black">${student.name} <span class="text-xs text-muted">(${student.className})</span></div>
+                <div class="text-xs font-bold text-rose-300">
+                  ⚠️ ${matchedRules.map(m => m.title).join(' + ')}
+                </div>
+                <div class="text-[11px] text-muted">
+                  أقصى غياب متصل: <strong class="text-amber-400">${metrics.maxConsecutive} يوم</strong> | إجمالي المنفصل: <strong class="text-rose-400">${metrics.separateAbsent} يوم</strong>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-print-warning="${student.id}" data-warning-title="${highestRule.title}" class="print-warning-btn btn-gold px-3 py-2 rounded-xl text-xs cursor-pointer">
+                  🖨️ طباعة إنذار
+                </button>
+                <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white hover:bg-emerald-500">
+                  📲 واتساب
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // 9. TOP 10 ADMIN MANAGEMENT & SECURE VAULT
+      // =========================================================================
+      function renderAdminTop10Table() {
+        const visBtn = document.getElementById('toggleTop10VisBtn');
+        const modeBtn = document.getElementById('toggleTop10ModeBtn');
+        if (visBtn) {
+          visBtn.textContent = state.top10Config.visible ? '👁️ ظاهرة للطلاب (اضغط للإخفاء)' : '🙈 مخفية عن الطلاب (اضغط للإظهار)';
+        }
+        if (modeBtn) {
+          modeBtn.textContent = state.top10Config.manualOnly ? '📌 الوضع: المثبتون يدوياً فقط' : '⚡ الوضع: ترتيب تلقائي بالنقاط';
+        }
+
+        const tbody = document.getElementById('adminTop10TableBody');
+        if (!tbody) return;
+
+        tbody.innerHTML = state.students.map(s => {
+          const total = computeStudentPoints(s);
+          const base = total - (Number(s.bonusPoints) || 0);
+          return `
+            <tr>
+              <td class="py-2.5 px-3 font-extrabold">${s.name}</td>
+              <td class="py-2.5 px-3 text-muted">${s.className}</td>
+              <td class="py-2.5 px-3 text-center font-bold">${base}</td>
+              <td class="py-2.5 px-3 text-center">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" data-bonus-id="${s.id}" data-bonus-delta="-1" class="bonus-btn w-6 h-6 rounded-lg bg-rose-500/20 text-rose-400 font-black cursor-pointer">-</button>
+                  <span class="font-black w-6 text-center">${s.bonusPoints || 0}</span>
+                  <button type="button" data-bonus-id="${s.id}" data-bonus-delta="1" class="bonus-btn w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 font-black cursor-pointer">+</button>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 text-center font-black text-accent">${total}</td>
+              <td class="py-2.5 px-3 text-center space-x-1 space-x-reverse">
+                <button type="button" data-pin-id="${s.id}" class="pin-top-btn px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${s.pinnedTop ? 'btn-gold' : 'border border-themed'}">
+                  ${s.pinnedTop ? '📌 مثبت' : 'تثبيت'}
+                </button>
+                <button type="button" data-excl-id="${s.id}" class="excl-top-btn px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${s.excludedTop ? 'bg-rose-500/25 text-rose-300' : 'border border-themed text-muted'}">
+                  ${s.excludedTop ? 'مستبعد' : 'استبعاد'}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSecurityVault() {
+        const q = (document.getElementById('secSearchStudent')?.value || '').trim().toLowerCase();
+        const stList = document.getElementById('secStudentList');
+        if (stList) {
+          const filtered = state.students.filter(s => !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q));
+          stList.innerHTML = filtered.map(s => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl border border-themed" style="background: var(--input-bg);">
+              <div>
+                <div class="text-xs font-black">${s.name} <span class="text-accent font-mono">(${s.id})</span></div>
+                <div class="text-[11px] text-muted">${s.className}</div>
+              </div>
+              <button type="button" data-sec-del-student="${s.id}" class="sec-del-student-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 cursor-pointer">
+                🔐 حذف
+              </button>
+            </div>
+          `).join('');
+        }
+
+        const clsList = document.getElementById('secClassList');
+        if (clsList) {
+          clsList.innerHTML = state.classes.map(c => {
+            const count = state.students.filter(s => s.className === c.name).length;
+            return `
+              <div class="flex items-center justify-between p-2.5 rounded-xl border border-themed" style="background: var(--input-bg);">
+                <div>
+                  <div class="text-xs font-black">${c.name}</div>
+                  <div class="text-[11px] text-muted">${c.stage} • (${count} طالب)</div>
+                </div>
+                <button type="button" data-sec-del-class="${c.id}" class="sec-del-class-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 cursor-pointer">
+                  🔐 حذف الفصل
+                </button>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const logBox = document.getElementById('securityAuditLogContainer');
+        if (logBox) {
+          if (state.auditLog.length === 0) {
+            logBox.innerHTML = `<div class="text-center text-muted py-6">لا توجد عمليات مسجلة في سجل الأمان بعد.</div>`;
+          } else {
+            logBox.innerHTML = state.auditLog.map(item => `
+              <div class="p-2.5 rounded-xl border border-themed" style="background: var(--input-bg);">
+                <div class="font-bold">${item.action}</div>
+                <div class="text-[10px] text-muted mt-0.5">${item.time}</div>
+              </div>
+            `).join('');
+          }
+        }
+      }
+
+      function requestSecurityConfirmation(title, desc, onConfirm) {
+        state.pendingSecurityCallback = onConfirm;
+        document.getElementById('secModalTitle').textContent = title;
+        document.getElementById('secModalDesc').textContent = desc;
+        document.getElementById('secModalPassInput').value = '';
+        openModal('securityConfirmModal');
+        setTimeout(() => document.getElementById('secModalPassInput').focus(), 80);
+      }
+
+      function addAuditEntry(actionText) {
+        const nowStr = new Date().toLocaleString('ar-EG');
+        state.auditLog.unshift({ action: actionText, time: nowStr });
+        if (state.auditLog.length > 50) state.auditLog.pop();
+        saveAll();
+        renderSecurityVault();
+      }
+
+      function renderPeriodStartTimesSettings() {
+        const grid = document.getElementById('periodStartTimesGrid');
+        if (!grid) return;
+        grid.innerHTML = PERIODS.map(p => `
+          <div class="p-2.5 rounded-xl border border-themed" style="background: var(--input-bg);">
+            <label class="block text-[11px] font-bold text-muted mb-1">${p.name}</label>
+            <input type="time" data-period-time-id="${p.id}" value="${state.periodTimes[p.id] || p.defaultTime}" class="period-time-input themed-input w-full rounded-lg px-2 py-1 text-xs font-bold" />
+          </div>
+        `).join('');
+      }
+
+      // =========================================================================
+      // 10. EVENT BINDINGS
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        injectBrandingAndPWA();
+        applyTheme(state.theme);
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        const todayISO = getTodayISO();
+        const adminDateEl = document.getElementById('adminDateFilter');
+        if (adminDateEl) adminDateEl.value = todayISO;
+
+        populateAllClassSelects();
+        populateStudentDropdown();
+        populatePeriodDropdowns();
+        syncRegistrationUI();
+        renderPublicTop10();
+        renderPeriodStartTimesSettings();
+
+        // Theme Switcher Buttons
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = btn.getAttribute('data-set-theme');
+            applyTheme(t);
+            showToast('تم تغيير سمة النظام بنجاح', 'info');
+          });
+        });
+
+        // Navigation Buttons
+        document.getElementById('navStudentBtn')?.addEventListener('click', () => {
+          document.getElementById('studentPortalView').classList.remove('hidden');
+          document.getElementById('adminDashboardView').classList.add('hidden');
+          renderPublicTop10();
+          populateStudentDropdown();
+        });
+
+        document.getElementById('navAdminBtn')?.addEventListener('click', () => {
+          if (state.isAdminLoggedIn) {
+            document.getElementById('studentPortalView').classList.add('hidden');
+            document.getElementById('adminDashboardView').classList.remove('hidden');
+            renderAdminAttendanceTable();
+            renderWarningsTab();
+            renderAdminTop10Table();
+            renderSecurityVault();
+          } else {
+            document.getElementById('adminLoginPassInput').value = '';
+            openModal('adminLoginModal');
+            setTimeout(() => document.getElementById('adminLoginPassInput').focus(), 80);
+          }
+        });
+
+        // Close Modal Buttons
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+        });
+
+        // Admin Login Form
+        document.getElementById('adminLoginForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = document.getElementById('adminLoginPassInput').value.trim();
+          if (entered === state.adminPass) {
+            state.isAdminLoggedIn = true;
+            closeModal('adminLoginModal');
+            document.getElementById('studentPortalView').classList.add('hidden');
+            document.getElementById('adminDashboardView').classList.remove('hidden');
+            renderAdminAttendanceTable();
+            renderWarningsTab();
+            renderAdminTop10Table();
+            renderSecurityVault();
+            showToast('مرحباً بك في لوحة إدارة مدرسة الشهيد أحمد مالك');
+          } else {
+            showToast('كلمة مرور الإدارة غير صحيحة!', 'error');
+          }
+        });
+
+        // Admin Logout
+        document.getElementById('adminLogoutBtn')?.addEventListener('click', () => {
+          state.isAdminLoggedIn = false;
+          document.getElementById('adminDashboardView').classList.add('hidden');
+          document.getElementById('studentPortalView').classList.remove('hidden');
+          showToast('تم تسجيل الخروج من لوحة الإدارة', 'info');
+        });
+
+        // Admin Sub-Tabs Switching
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-admin-tab');
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+              b.classList.remove('btn-accent');
+              b.classList.add('glass-panel');
+            });
+            btn.classList.remove('glass-panel');
+            btn.classList.add('btn-accent');
+
+            document.querySelectorAll('.admin-tab-content').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(targetId)?.classList.remove('hidden');
+
+            if (targetId === 'tabAttendance') renderAdminAttendanceTable();
+            if (targetId === 'tabWarnings') renderWarningsTab();
+            if (targetId === 'tabTop10') renderAdminTop10Table();
+            if (targetId === 'tabSecurity') renderSecurityVault();
+          });
+        });
+
+        // Student Portal Filters & Check-In
+        document.getElementById('checkInClassFilter')?.addEventListener('change', populateStudentDropdown);
+        document.getElementById('checkInStudentSelect')?.addEventListener('change', updateStudent7PeriodBar);
+
+        document.getElementById('periodCheckInForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const studentId = document.getElementById('checkInStudentSelect').value;
+          const periodId = Number(document.getElementById('checkInPeriodSelect').value);
+          const pin = document.getElementById('checkInPinInput').value.trim();
+
+          const student = state.students.find(s => s.id === studentId);
+          if (!student) {
+            showToast('يرجى اختيار اسم الطالب أولاً', 'error');
+            return;
+          }
+          if (student.pin !== pin) {
+            showToast('الرمز السري الشخصي غير صحيح!', 'error');
+            return;
+          }
+
+          const today = getTodayISO();
+          if (!state.attendance[today]) state.attendance[today] = {};
+          if (!state.attendance[today][student.id]) state.attendance[today][student.id] = {};
+
+          const periodObj = PERIODS.find(p => p.id === periodId) || PERIODS[0];
+          if (state.attendance[today][student.id][periodId]) {
+            const existing = state.attendance[today][student.id][periodId];
+            showDigitalReceipt(student, periodObj.name, existing.status === 'late' ? 'متأخر 🟡' : 'حاضر في الموعد 🟢', existing.time);
+            showToast(`تم إثبات حضورك مسبقاً في ${periodObj.name}`, 'info');
+            document.getElementById('checkInPinInput').value = '';
+            return;
+          }
+
+          const now = new Date();
+          const nowTimeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+          const [sh, sm] = (state.periodTimes[periodId] || periodObj.defaultTime).split(':').map(Number);
+          const startMins = sh * 60 + sm;
+          const nowMins = now.getHours() * 60 + now.getMinutes();
+          const status = nowMins > (startMins + 10) ? 'late' : 'present';
+
+          state.attendance[today][student.id][periodId] = { status, time: nowTimeStr };
+          saveAll();
+
+          document.getElementById('checkInPinInput').value = '';
+          updateStudent7PeriodBar();
+          renderPublicTop10();
+          showDigitalReceipt(student, periodObj.name, status === 'late' ? 'حضور متأخر 🟡' : 'حاضر في الموعد 🟢', nowTimeStr);
+          showToast(`تم تسجيل حضورك في ${periodObj.name} بنجاح!`);
+        });
+
+        document.getElementById('downloadIdPngBtn')?.addEventListener('click', exportIdCardAsPng);
+
+        // Student Self-Registration
+        document.getElementById('studentRegisterForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!state.regOpen) {
+            showToast('باب التسجيل مغلق حالياً من قبل الإدارة', 'error');
+            return;
+          }
+          const name = document.getElementById('regFullName').value.trim();
+          const className = document.getElementById('regClassSelect').value;
+          const customCode = document.getElementById('regCustomCode').value.trim();
+          const pin = document.getElementById('regPersonalPin').value.trim();
+          const phone = document.getElementById('regGuardianPhone').value.trim();
+
+          if (!/^\d{4}$/.test(pin)) {
+            showToast('يجب أن يتكون الرمز السري من 4 أرقام', 'error');
+            return;
+          }
+
+          const newCode = customCode || `AM-${101 + state.students.length}`;
+          if (state.students.some(s => s.id === newCode)) {
+            showToast('كود الطالب مستخدم بالفعل، اختر كوداً آخر أو اتركه فارغاً', 'error');
+            return;
+          }
+
+          const newStudent = {
+            id: newCode,
+            name,
+            className,
+            pin,
+            phone,
+            bonusPoints: 0,
+            pinnedTop: false,
+            excludedTop: false
+          };
+
+          state.students.push(newStudent);
+          saveAll();
+          populateStudentDropdown();
+          renderPublicTop10();
+          e.target.reset();
+          showDigitalReceipt(newStudent, 'قيد جديد معتمد', 'مقيد بالسجلات 🎓', new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+          showToast(`تم تسجيل الطالب ${name} بكود ${newCode} بنجاح!`);
+        });
+
+        // Toggle Registration Open/Close
+        document.getElementById('toggleRegistrationBtn')?.addEventListener('click', () => {
+          state.regOpen = !state.regOpen;
+          saveAll();
+          syncRegistrationUI();
+          showToast(state.regOpen ? 'تم فتح باب تسجيل الطلاب الجدد' : 'تم إغلاق باب التسجيل وتفعيل وضع الحضور اليومي', 'info');
+        });
+
+        // Admin Attendance Filters
+        ['adminDateFilter', 'adminClassFilter', 'adminPeriodViewFilter'].forEach(id => {
+          document.getElementById(id)?.addEventListener('change', renderAdminAttendanceTable);
+        });
+        document.getElementById('adminSearchInput')?.addEventListener('input', renderAdminAttendanceTable);
+
+        // Delegated Table & Dynamic Button Clicks
+        document.addEventListener('click', (e) => {
+          const cycleBtn = e.target.closest('.cycle-status-btn');
+          if (cycleBtn) {
+            cycleAttendanceCell(cycleBtn.getAttribute('data-cycle-student'), Number(cycleBtn.getAttribute('data-cycle-period')));
+            return;
+          }
+
+          const delRuleBtn = e.target.closest('.del-rule-btn');
+          if (delRuleBtn) {
+            const rId = delRuleBtn.getAttribute('data-del-rule');
+            state.warningRules = state.warningRules.filter(r => r.id !== rId);
+            saveAll();
+            renderWarningsTab();
+            showToast('تم حذف قاعدة الإنذار', 'info');
+            return;
+          }
+
+          const printWarnBtn = e.target.closest('.print-warning-btn');
+          if (printWarnBtn) {
+            const stId = printWarnBtn.getAttribute('data-print-warning');
+            const wTitle = printWarnBtn.getAttribute('data-warning-title');
+            const st = state.students.find(s => s.id === stId);
+            if (!st) return;
+            const metrics = calculateAbsenceMetrics(st.id);
+            const printArea = document.getElementById('printArea');
+            printArea.classList.remove('hidden');
+            printArea.innerHTML = `
+              <div dir="rtl" style="font-family: Cairo, sans-serif; border: 3px solid #000; padding: 30px; max-width: 750px; margin: auto;">
+                <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 15px; margin-bottom: 20px;">
+                  <h1 style="margin:0; font-size: 22px;">وزارة التربية والتعليم والتعليم الفني</h1>
+                  <h2 style="margin:5px 0; font-size: 20px;">مدرسة الشهيد أحمد مالك الرسمية</h2>
+                  <h3 style="margin:10px 0 0; font-size: 18px; background: #eee; padding: 6px;">${wTitle}</h3>
+                </div>
+                <p style="font-size: 16px; line-height: 2;">
+                  <strong>السيد الفاضل ولي أمر الطالب /</strong> ${st.name}<br/>
+                  <strong>المقيد بالصف والفصل /</strong> ${st.className} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>الكود:</strong> ${st.id}<br/>
+                  تحية طيبة وبعد،،،<br/>
+                  نحيط سيادتكم علماً بأن نجلكم المذكور أعلاه قد تجاوز الحد المسموح به للغياب المدرسي، حيث بلغ غيابه
+                  <strong>(${metrics.maxConsecutive}) يوماً متصلاً</strong> و <strong>(${metrics.separateAbsent}) يوماً منفصلاً</strong> بدون عذر مقبول.<br/>
+                  لذا نرجو من سيادتكم الحضور فوراً لمقر المدرسة لمقابلة إدارة شؤون الطلاب قبل اتخاذ الإجراءات القانونية اللازمة.
+                </p>
+                <div style="display: flex; justify-content: space-between; margin-top: 50px; font-weight: bold;">
+                  <div>شؤون الطلاب: ...................</div>
+                  <div>مدير المدرسة: ...................</div>
+                </div>
+                <div style="margin-top: 30px; text-align: center; font-size: 11px; color: #555;">
+                  منظومة مدرسة الشهيد أحمد مالك الإلكترونية — تصميم وتطوير: أسامة محمد أبو حمر (Apu⁷mr)
+                </div>
+              </div>
+            `;
+            window.print();
+            printArea.classList.add('hidden');
+            return;
+          }
+
+          const bonusBtn = e.target.closest('.bonus-btn');
+          if (bonusBtn) {
+            const stId = bonusBtn.getAttribute('data-bonus-id');
+            const delta = Number(bonusBtn.getAttribute('data-bonus-delta'));
+            const st = state.students.find(s => s.id === stId);
+            if (st) {
+              st.bonusPoints = (Number(st.bonusPoints) || 0) + delta;
+              saveAll();
+              renderAdminTop10Table();
+              renderPublicTop10();
+            }
+            return;
+          }
+
+          const pinBtn = e.target.closest('.pin-top-btn');
+          if (pinBtn) {
+            const st = state.students.find(s => s.id === pinBtn.getAttribute('data-pin-id'));
+            if (st) {
+              st.pinnedTop = !st.pinnedTop;
+              if (st.pinnedTop) st.excludedTop = false;
+              saveAll();
+              renderAdminTop10Table();
+              renderPublicTop10();
+            }
+            return;
+          }
+
+          const exclBtn = e.target.closest('.excl-top-btn');
+          if (exclBtn) {
+            const st = state.students.find(s => s.id === exclBtn.getAttribute('data-excl-id'));
+            if (st) {
+              st.excludedTop = !st.excludedTop;
+              if (st.excludedTop) st.pinnedTop = false;
+              saveAll();
+              renderAdminTop10Table();
+              renderPublicTop10();
+            }
+            return;
+          }
+
+          const delStBtn = e.target.closest('.sec-del-student-btn');
+          if (delStBtn) {
+            const stId = delStBtn.getAttribute('data-sec-del-student');
+            const st = state.students.find(s => s.id === stId);
+            if (!st) return;
+            requestSecurityConfirmation(
+              'تأكيد حذف طالب نهائياً',
+              `أنت على وشك حذف الطالب (${st.name}) من كشوف المدرسة وسجلات الحضور. أدخل كلمة مرور الإدارة للتأكيد.`,
+              () => {
+                state.students = state.students.filter(s => s.id !== stId);
+                saveAll();
+                populateStudentDropdown();
+                renderAdminAttendanceTable();
+                renderSecurityVault();
+                renderPublicTop10();
+                addAuditEntry(`🗑️ حذف الطالب: ${st.name} (${st.id})`);
+                showToast(`تم حذف الطالب ${st.name} بنجاح`);
+              }
+            );
+            return;
+          }
+
+          const delClsBtn = e.target.closest('.sec-del-class-btn');
+          if (delClsBtn) {
+            const cId = delClsBtn.getAttribute('data-sec-del-class');
+            const cls = state.classes.find(c => c.id === cId);
+            if (!cls) return;
+            requestSecurityConfirmation(
+              'تأكيد حذف فصل دراسي',
+              `هل أنت متأكد من حذف فصل (${cls.name})؟ أدخل كلمة مرور الإدارة لإتمام الحذف.`,
+              () => {
+                state.classes = state.classes.filter(c => c.id !== cId);
+                saveAll();
+                populateAllClassSelects();
+                renderSecurityVault();
+                addAuditEntry(`🏫 حذف الفصل الدراسي: ${cls.name}`);
+                showToast(`تم حذف الفصل ${cls.name}`);
+              }
+            );
+          }
+        });
+
+        // Security Confirmation Form Submit
+        document.getElementById('securityConfirmForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const pass = document.getElementById('secModalPassInput').value.trim();
+          if (pass !== state.adminPass) {
+            showToast('كلمة مرور الإدارة غير صحيحة! تم إلغاء العملية.', 'error');
+            return;
+          }
+          closeModal('securityConfirmModal');
+          if (typeof state.pendingSecurityCallback === 'function') {
+            state.pendingSecurityCallback();
+            state.pendingSecurityCallback = null;
+          }
+        });
+
+        // Admin Secure Add Student Form
+        document.getElementById('adminSecureAddStudentForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('secAddName').value.trim();
+          const className = document.getElementById('secAddClass').value;
+          const customCode = document.getElementById('secAddCode').value.trim();
+          const pin = document.getElementById('secAddPin').value.trim();
+          const phone = document.getElementById('secAddPhone').value.trim();
+          const newCode = customCode || `AM-${101 + state.students.length}`;
+
+          requestSecurityConfirmation(
+            'تأكيد قيد طالب جديد إدارياً',
+            `إضافة الطالب (${name}) إلى فصل (${className}) بكود (${newCode}). أدخل كلمة مرور الإدارة للتأكيد.`,
+            () => {
+              state.students.push({
+                id: newCode,
+                name,
+                className,
+                pin,
+                phone,
+                bonusPoints: 0,
+                pinnedTop: false,
+                excludedTop: false
+              });
+              saveAll();
+              populateStudentDropdown();
+              renderSecurityVault();
+              renderPublicTop10();
+              e.target.reset();
+              addAuditEntry(`➕ إضافة طالب إدارياً: ${name} (${newCode})`);
+              showToast(`تمت إضافة الطالب ${name} بنجاح!`);
+            }
+          );
+        });
+
+        document.getElementById('secSearchStudent')?.addEventListener('input', renderSecurityVault);
+
+        // Add Warning Rule
+        document.getElementById('addWarningRuleForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('ruleTitleInput').value.trim();
+          const days = Number(document.getElementById('ruleDaysInput').value);
+          const type = document.getElementById('ruleTypeInput').value;
+          state.warningRules.push({ id: 'w_' + Date.now(), title, days, type });
+          saveAll();
+          renderWarningsTab();
+          e.target.reset();
+          document.getElementById('ruleDaysInput').value = '15';
+          showToast('تمت إضافة قاعدة الإنذار بنجاح');
+        });
+
+        // Simulate Absences for Testing Warnings
+        document.getElementById('simConsecutiveBtn')?.addEventListener('click', () => {
+          const target = state.students[state.students.length - 1];
+          const helper = state.students[0];
+          if (!target || !helper) return;
+          for (let i = 1; i <= 15; i++) {
+            const d = getDateOffsetISO(i);
+            if (!state.attendance[d]) state.attendance[d] = {};
+            state.attendance[d][helper.id] = { 1: { status: 'present', time: '08:00' } };
+            delete state.attendance[d][target.id];
+          }
+          saveAll();
+          renderWarningsTab();
+          showToast(`تمت محاكاة 15 يوم غياب متصل للطالب ${target.name}`, 'info');
+        });
+
+        document.getElementById('simSeparateBtn')?.addEventListener('click', () => {
+          const target = state.students[Math.max(0, state.students.length - 2)];
+          const helper = state.students[0];
+          if (!target || !helper) return;
+          [20, 22, 24, 26, 28, 30, 32].forEach(daysAgo => {
+            const d = getDateOffsetISO(daysAgo);
+            if (!state.attendance[d]) state.attendance[d] = {};
+            state.attendance[d][helper.id] = { 1: { status: 'present', time: '08:00' } };
+            delete state.attendance[d][target.id];
+          });
+          saveAll();
+          renderWarningsTab();
+          showToast(`تمت محاكاة 7 أيام غياب منفصل للطالب ${target.name}`, 'info');
+        });
+
+        // Top 10 Visibility & Mode Toggles
+        document.getElementById('toggleTop10VisBtn')?.addEventListener('click', () => {
+          state.top10Config.visible = !state.top10Config.visible;
+          saveAll();
+          renderAdminTop10Table();
+          renderPublicTop10();
+        });
+
+        document.getElementById('toggleTop10ModeBtn')?.addEventListener('click', () => {
+          state.top10Config.manualOnly = !state.top10Config.manualOnly;
+          saveAll();
+          renderAdminTop10Table();
+          renderPublicTop10();
+        });
+
+        // Settings: Active Period, Period Times, Ticker, Password, Add Class
+        document.getElementById('adminActivePeriodSelect')?.addEventListener('change', (e) => {
+          state.activePeriod = Number(e.target.value);
+          saveAll();
+          populatePeriodDropdowns();
+          showToast('تم تحديث الحصة النشطة للطلاب');
+        });
+
+        document.getElementById('savePeriodTimesBtn')?.addEventListener('click', () => {
+          document.querySelectorAll('.period-time-input').forEach(inp => {
+            const pid = Number(inp.getAttribute('data-period-time-id'));
+            if (inp.value) state.periodTimes[pid] = inp.value;
+          });
+          saveAll();
+          populatePeriodDropdowns();
+          showToast('تم حفظ مواعيد بداية الحصص بنجاح');
+        });
+
+        document.getElementById('saveTickerBtn')?.addEventListener('click', () => {
+          const txt = document.getElementById('adminTickerInput').value.trim();
+          if (txt) {
+            state.tickerText = txt;
+            saveAll();
+            syncRegistrationUI();
+            showToast('تم تحديث شريط التنبيهات العاجلة');
+          }
+        });
+
+        document.getElementById('changeAdminPasswordForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const oldP = document.getElementById('oldAdminPass').value.trim();
+          const newP = document.getElementById('newAdminPass').value.trim();
+          if (oldP !== state.adminPass) {
+            showToast('كلمة المرور الحالية غير صحيحة!', 'error');
+            return;
+          }
+          state.adminPass = newP;
+          saveAll();
+          e.target.reset();
+          showToast('تم تغيير كلمة مرور لوحة الإدارة بنجاح!');
+        });
+
+        document.getElementById('addClassForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const stage = document.getElementById('newClassStageSelect').value;
+          const name = document.getElementById('newClassNameInput').value.trim();
+          if (!name) return;
+          state.classes.push({ id: 'c_' + Date.now(), stage, name });
+          saveAll();
+          populateAllClassSelects();
+          renderSecurityVault();
+          e.target.reset();
+          showToast(`تمت إضافة الفصل (${name}) بنجاح`);
+        });
+
+        // Export Excel (CSV with UTF-8 BOM)
+        document.getElementById('exportExcelBtn')?.addEventListener('click', () => {
+          const dateVal = document.getElementById('adminDateFilter')?.value || getTodayISO();
+          const dayMap = state.attendance[dateVal] || {};
+          const headers = ['الكود', 'اسم الطالب', 'الصف والفصل', ...PERIODS.map(p => p.name)];
+          const rows = state.students.map(s => {
+            const rec = dayMap[s.id] || {};
+            const cols = PERIODS.map(p => {
+              const st = rec[p.id]?.status || 'absent';
+              if (st === 'present') return 'حاضر';
+              if (st === 'late') return 'متأخر';
+              if (st === 'excused') return 'عذر رسمي';
+              return 'غائب';
+            });
+            return [s.id, s.name, s.className, ...cols];
+          });
+
+          const csvContent = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `غياب_مدرسة_الشهيد_احمد_مالك_${dateVal}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('تم تصدير كشف الحضور بصيغة Excel بنجاح!');
+        });
+
+        // Print Official Report
+        document.getElementById('printReportBtn')?.addEventListener('click', () => {
+          const dateVal = document.getElementById('adminDateFilter')?.value || getTodayISO();
+          const dayMap = state.attendance[dateVal] || {};
+          const printArea = document.getElementById('printArea');
+          printArea.classList.remove('hidden');
+          printArea.innerHTML = `
+            <div dir="rtl" style="font-family: Cairo, sans-serif;">
+              <h2 style="text-align:center; margin-bottom:4px;">مدرسة الشهيد أحمد مالك الرسمية</h2>
+              <p style="text-align:center; margin-top:0; font-size:14px;">كشف الحضور والغياب اليومي بالحصص — التاريخ: ${dateVal}</p>
+              <table border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; font-size:12px; text-align:center;">
+                <thead>
+                  <tr style="background:#f1f5f9;">
+                    <th>الكود</th><th>اسم الطالب</th><th>الفصل</th>
+                    ${PERIODS.map(p => `<th>${p.short}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.students.map(s => {
+                    const rec = dayMap[s.id] || {};
+                    return `<tr>
+                      <td>${s.id}</td>
+                      <td style="text-align:right;">${s.name}</td>
+                      <td>${s.className}</td>
+                      ${PERIODS.map(p => {
+                        const st = rec[p.id]?.status || 'absent';
+                        return `<td>${st === 'present' ? 'حاضر' : st === 'late' ? 'متأخر' : st === 'excused' ? 'عذر' : 'غائب'}</td>`;
+                      }).join('')}
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+              <p style="text-align:center; margin-top:20px; font-size:11px; color:#555;">
+                تصميم وتطوير: أسامة محمد أبو حمر (Apu⁷mr)
+              </p>
+            </div>
+          `;
+          window.print();
+          printArea.classList.add('hidden');
+        });
+
+        // JSON Backup Export & Import
+        document.getElementById('exportJsonBackupBtn')?.addEventListener('click', () => {
+          const backup = {
+            developer: 'Osama Mohamed Abu Hamar (Apu7mr)',
+            classes: state.classes,
+            students: state.students,
+            attendance: state.attendance,
+            warningRules: state.warningRules,
+            auditLog: state.auditLog
+          };
+          const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `نسخة_احتياطية_الشهيد_احمد_مالك_${getTodayISO()}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('تم تنزيل النسخة الاحتياطية بنجاح');
+        });
+
+        document.getElementById('importJsonBackupInput')?.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed.students) state.students = parsed.students;
+              if (parsed.classes) state.classes = parsed.classes;
+              if (parsed.attendance) state.attendance = parsed.attendance;
+              if (parsed.warningRules) state.warningRules = parsed.warningRules;
+              saveAll();
+              populateAllClassSelects();
+              populateStudentDropdown();
+              renderAdminAttendanceTable();
+              renderPublicTop10();
+              showToast('تمت استعادة النسخة الاحتياطية بنجاح!');
+            } catch (err) {
+              showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        // Secure Reset All
+        document.getElementById('secureResetAllBtn')?.addEventListener('click', () => {
+          requestSecurityConfirmation(
+            'تصفير كافة سجلات الحضور والغياب',
+            'سيتم مسح سجلات الحضور اليومية مع الإبقاء على أسماء الطلاب والفصول. أدخل كلمة مرور الإدارة للتأكيد.',
+            () => {
+              state.attendance = {};
+              saveAll();
+              renderAdminAttendanceTable();
+              renderPublicTop10();
+              addAuditEntry('⚠️ تصفير سجلات الحضور اليومية');
+              showToast('تم تصفير سجلات الحضور بنجاح');
+            }
+          );
+        });
+
+        // PWA Install Prompt Handling
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          document.getElementById('installPwaBtn')?.classList.remove('hidden');
+        });
+
+        document.getElementById('installPwaBtn')?.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          document.getElementById('installPwaBtn')?.classList.add('hidden');
+        });
+      });
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
